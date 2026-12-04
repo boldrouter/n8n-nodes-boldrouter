@@ -102,6 +102,10 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: n8n verification scan
+        if: steps.check.outputs.skip != 'true'
+        run: 'npx -y @n8n/scan-community-package@latest .'
+
       - name: Release
         if: steps.check.outputs.skip != 'true'
         # Publishes to npm with a provenance attestation (requires id-token: write above).

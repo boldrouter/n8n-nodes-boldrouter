@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [BoldRouter](https://boldrouter.com) as the language model behind AI Agents, LLM Chains and every other n8n AI node.
 
-BoldRouter is an OpenAI-compatible LLM gateway. One API key gives you 129+ models across 26+ providers, with automatic provider routing, failover, prompt caching and PII anonymization.
+BoldRouter is an OpenAI-compatible LLM gateway. One API key gives you chat models from OpenAI, Anthropic, Google, Mistral, Qwen and many more, with automatic provider routing, failover, prompt caching and PII anonymization, including Swiss-hosted models.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 

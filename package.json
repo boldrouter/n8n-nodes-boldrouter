@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-boldrouter",
-	"version": "0.1.2",
-	"description": "n8n community node: BoldRouter Chat Model. Use 129+ models from 26+ providers with automatic routing and failover as the language model for AI Agents and chains.",
+	"version": "0.1.3",
+	"description": "n8n community node: BoldRouter Chat Model. Use any chat model on BoldRouter, with automatic routing and failover across providers, as the language model for AI Agents and chains.",
 	"license": "MIT",
 	"homepage": "https://boldrouter.com",
 	"keywords": [
@@ -51,15 +51,15 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "^0.48.4",
+		"@n8n/node-cli": "^1.4.3",
 		"eslint": "9.32.0",
 		"prettier": "3.6.2",
 		"release-it": "^19.0.4",
 		"typescript": "5.9.2"
 	},
 	"peerDependencies": {
-		"n8n-workflow": "*",
-		"@n8n/ai-node-sdk": "*"
+		"@n8n/ai-node-sdk": "*",
+		"n8n-workflow": "*"
 	},
 	"engines": {
 		"node": ">=20.15.0"

@@ -34,7 +34,7 @@ type NodeOptions = {
 };
 
 type ModelsResponse = {
-	data?: Array<{ id?: string; display_name?: string; kind?: string }>;
+	data?: Array<{ id?: string; display_name?: string; kind?: string; output_modalities?: string[] }>;
 };
 
 const DEFAULT_BASE_URL = 'https://boldrouter.com/v1';
@@ -54,13 +54,13 @@ export class BoldRouterChatModel implements INodeType {
 		group: ['transform'],
 		version: [1],
 		description:
-			'Use any model on BoldRouter (129+ models, 26+ providers) with automatic routing and failover',
+			'Use any chat model on BoldRouter, with automatic routing and failover across providers',
 		subtitle: '={{$parameter.model}}',
 		defaults: {
 			name: 'BoldRouter Chat Model',
 		},
 		codex: {
-			categories: ['Utility'],
+			categories: ['AI'],
 			subcategories: {
 				AI: ['Language Models', 'Root Nodes'],
 				'Language Models': ['Chat Models (Recommended)'],
@@ -294,14 +294,17 @@ export class BoldRouterChatModel implements INodeType {
 					},
 				)) as ModelsResponse;
 
-				// The catalog also serves embedding, audio and translation models. None of
-				// them can answer a chat completion, so they must not reach this dropdown.
+				// The catalog also serves embedding, audio, translation, rerank and
+				// transcription models, plus image generators that sit under the chat
+				// endpoint. None of them can act as an agent's language model, so they
+				// must not reach this dropdown.
 				const models = (response.data ?? [])
 					.filter(
 						(model) =>
 							typeof model.id === 'string' &&
 							model.id.length > 0 &&
-							(model.kind ?? 'chat') === 'chat',
+							(model.kind ?? 'chat') === 'chat' &&
+							!(model.output_modalities ?? []).includes('image'),
 					)
 					.map((model) => ({
 						name: model.id as string,

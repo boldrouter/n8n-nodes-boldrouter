@@ -1,0 +1,20 @@
+# Keeps the n8n tooling current, so the node is built and linted with the rules
+# n8n verifies against. Dependabot's commits use its GitHub no-reply address,
+# which the commit-identity check accepts.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      n8n:
+        patterns: ['@n8n/*', 'n8n-workflow']
+      tooling:
+        patterns: ['*']
+        exclude-patterns: ['@n8n/*', 'n8n-workflow']
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - main
+  # Weekly, so a new n8n verification rule is caught before the next release
+  # rather than at submission time.
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 # Cancel in-progress runs for the same branch/PR to avoid wasting CI minutes.
 concurrency:
@@ -32,3 +37,14 @@ jobs:
 
       - name: Run build
         run: 'npm run build'
+
+      # The same security and lint checks n8n runs when it reviews a community
+      # node for verification, always with n8n's latest rules.
+      - name: n8n verification scan (this commit)
+        run: 'npx -y @n8n/scan-community-package@latest .'
+
+      # The published version must keep passing too (provenance, attested source
+      # still on GitHub, current rules). Weekly and on demand only.
+      - name: n8n verification scan (published version)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: 'npx -y @n8n/scan-community-package@latest n8n-nodes-boldrouter'
